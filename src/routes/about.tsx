@@ -24,35 +24,14 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-// The figures already in CID's paragraph, picked out where they are said.
-const figurePhrases = /(three decades|500\+ projects|300\+ clients)/;
-
-function HighlightFigures({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(figurePhrases).map((part, index) =>
-        index % 2 === 1 ? (
-          <strong key={part} className="cid-figure">
-            {part}
-          </strong>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
-
 function About() {
   return (
     <>
       <PageHero headline={aboutHero.headline} subheading={aboutHero.subheading} />
 
       <Section tone="pastel" labelledBy="who-we-are">
+        <SectionHeading id="who-we-are" title={whoWeAre.title} />
         <div className="statement text-reveal" data-reveal>
-          <h2 id="who-we-are" className="eyebrow">
-            {whoWeAre.label}
-          </h2>
           <div className="statement__copy">
             {whoWeAre.paragraphs.map((paragraph, index) => (
               <p key={paragraph}>
@@ -61,6 +40,11 @@ function About() {
             ))}
           </div>
         </div>
+        <ul className="capability-line capability-line--on-light" aria-label="Capabilities" data-reveal>
+          {capabilities.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
         <div className="positioning" data-reveal>
           {positioning.map((line) => (
             <p key={line}>
@@ -68,11 +52,6 @@ function About() {
             </p>
           ))}
         </div>
-        <ul className="capability-line capability-line--on-light" aria-label="Capabilities" data-reveal>
-          {capabilities.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </Section>
 
       <Section tone="mist" labelledBy="vision-title">
@@ -93,15 +72,22 @@ function About() {
       <Section tone="navy" labelledBy="cid-title">
         <SectionHeading id="cid-title" title={byCid.headline} />
         <div className="cid-story" data-reveal>
-          <img className="cid-story__logo" src={cidLogo} alt="CID Consulting logo" loading="eager" decoding="async" />
-          <p className="cid-story__lead">
-            <HighlightFigures text={byCid.paragraphs[0]} />
-          </p>
-          {byCid.paragraphs.slice(1).map((paragraph) => (
-            <p key={paragraph} className="cid-story__more">
-              {paragraph}
-            </p>
-          ))}
+          <div className="cid-story__top">
+            <img className="cid-story__logo" src={cidLogo} alt="CID Consulting logo" loading="eager" decoding="async" />
+            <ul className="cid-figures" aria-label="CID Consulting in figures">
+              {byCid.figures.map((figure) => (
+                <li key={figure.value} className="cid-figures__item">
+                  <span className="cid-figures__value">{figure.value}</span>
+                  <span className="cid-figures__label">{figure.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="cid-story__copy">
+            {byCid.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
         <div className="brings-grid" data-reveal>
           {byCid.columns.map((column) => (

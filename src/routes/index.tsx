@@ -5,7 +5,7 @@ import { ArrowRight, Blocks, Handshake, Layers, ShieldCheck, Target, Users } fro
 import cidLogo from "../assets/brand/cid-logo-white.png";
 import ahmedPortrait from "../assets/people/ahmed-salama.webp";
 import daliaPortrait from "../assets/people/dalia-wahba.avif";
-import { ArticleCard } from "../components/site/ArticleCard";
+import { ArticleCard, PlannedArticleCard } from "../components/site/ArticleCard";
 import { ButtonLink } from "../components/site/ButtonLink";
 import { ContactCta } from "../components/site/ContactCta";
 import { EngagementFlow } from "../components/site/EngagementFlow";
@@ -14,6 +14,7 @@ import { PageHero } from "../components/site/PageHero";
 import { Section, SectionHeading } from "../components/site/Section";
 import { ServiceTiles } from "../components/site/ServiceTiles";
 import { people, whyTalin } from "../content/about";
+import { plannedArticles } from "../content/planned-articles";
 import { serviceOfferingIntro } from "../content/services";
 import { capabilities, connectedModes, primaryCta, whoWeAre } from "../content/site";
 import { fetchArticles } from "../lib/content/functions";
@@ -47,6 +48,9 @@ const whyIcons = [Target, Layers, Users, Handshake, Blocks, ShieldCheck];
 
 function Home() {
   const { latest } = Route.useLoaderData();
+  // Three cards: the newest articles, topped up with the planned titles not yet published.
+  const published = new Set(latest.map((article) => article.title.trim().toLowerCase()));
+  const planned = plannedArticles.filter((title) => !published.has(title.toLowerCase())).slice(0, Math.max(0, 3 - latest.length));
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -76,10 +80,8 @@ function Home() {
       </PageHero>
 
       <Section tone="pastel" labelledBy="who-we-are" className="section--flush-bottom">
+        <SectionHeading id="who-we-are" title={whoWeAre.title} />
         <div className="statement text-reveal" data-reveal>
-          <h2 id="who-we-are" className="eyebrow">
-            {whoWeAre.label}
-          </h2>
           <div className="statement__copy">
             {whoWeAre.paragraphs.map((paragraph, index) => (
               <p key={paragraph}>
@@ -97,16 +99,16 @@ function Home() {
             <article key={mode.title} className={`seam__half seam__half--${index === 0 ? "advisory" : "delivery"}`}>
               <h3 className="seam__title">{mode.title}</h3>
               <p className="seam__copy">{mode.copy}</p>
-              {index === 1 && (
-                <ButtonLink to="/how-we-work" variant="ghost-light" className="seam__action">
-                  See how we work
-                </ButtonLink>
-              )}
             </article>
           ))}
           <span className="seam__node" aria-hidden="true">
             <ArrowRight size={26} strokeWidth={1.75} />
           </span>
+        </div>
+        <div className="section-actions">
+          <ButtonLink to="/how-we-work" variant="ghost-dark">
+            See how we work
+          </ButtonLink>
         </div>
       </Section>
 
@@ -151,7 +153,7 @@ function Home() {
         </div>
       </Section>
 
-      {latest.length > 0 && (
+      {latest.length + planned.length > 0 && (
         <Section tone="pastel" labelledBy="insights-title">
           <SectionHeading
             id="insights-title"
@@ -161,6 +163,9 @@ function Home() {
           <div className="article-grid">
             {latest.map((article) => (
               <ArticleCard key={article.slug} article={article} showDate={false} />
+            ))}
+            {planned.map((title) => (
+              <PlannedArticleCard key={title} title={title} />
             ))}
           </div>
           <div className="section-actions">

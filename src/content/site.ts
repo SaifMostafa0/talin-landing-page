@@ -67,7 +67,7 @@ export const connectedModes = [
 ] as const;
 
 export const whoWeAre = {
-  label: "WHO WE ARE",
+  title: "Who we are",
   paragraphs: [
     "Talin is the data, AI, business intelligence, and digital strategy company launched by CID Consulting. We work with leadership teams to turn technology and digital investments into business results, starting from the business priority and following it through to adoption.",
     "We begin in Egypt and are built to serve organizations across the region.",

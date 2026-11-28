@@ -77,7 +77,7 @@ function WhatWeDo() {
 
       <Section tone="mist" labelledBy="offering-title">
         <SectionHeading id="offering-title" title="Our service offering" intro="Select a service to see what it includes." />
-        <div className="flip-grid">
+        <div className="flip-grid" data-reveal>
           {services.map((service) => (
             <FlipCard key={service.id} service={service} />
           ))}
@@ -112,7 +112,7 @@ function FlipCard({ service }: { service: Service }) {
   const Icon = serviceIcons[service.id];
   const backId = `includes-${service.id}`;
   return (
-    <article id={service.id} className={`flip ${flipped ? "is-flipped" : ""}`} data-reveal>
+    <article id={service.id} className={`flip ${flipped ? "is-flipped" : ""}`}>
       <div className="flip__inner">
         <div className="flip__face flip__face--front" aria-hidden={flipped}>
           <Icon className="flip__icon" aria-hidden="true" size={34} strokeWidth={1.5} />

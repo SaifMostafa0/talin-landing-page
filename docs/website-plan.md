@@ -30,6 +30,22 @@ Four review rounds on the `design-revisions-2` branch, merged into `main` as com
 - **Insights and Contact.** The two planned articles show as non-link "Planned" cards until an article with that title is published; no CTA band on Insights. The contact form has no preview note and matches the height of the details panel.
 - **Still to review:** VALUE (round 3 change, not yet ticked by the client).
 
+## Design revisions (2026-11-26 feedback, applied 2026-11-29)
+
+From the designer's annotated screenshots in the internal WhatsApp group.
+
+- **Home and About.** "Who we are" is a section title like the others. The region line is part of the statement, in the same size and colour.
+- **Home.** "See how we work" sits under the two-modes panel. Latest insights shows three cards: the newest articles, filled up with the planned titles.
+- **About.** The capabilities line comes before the positioning lines. By CID Consulting: the logo beside three figures (30+ years, 500+ projects, 300+ clients), then both paragraphs as one plain block.
+- **How we work.** VALUE intro: the outer lines share one style, with the principle in bold between them. Each phase card follows the designer's reference: name and "Phase n of 5", the tool at the top right, a large question, offerings in two columns separated by hairlines, and the decision gate in a white bar.
+- **Insights.** No call-to-action band on article pages. The band is back on the Insights page.
+- **Careers.** The CID redirect box is gone. Roles from Sanity are listed, and with none the page says there are no open roles.
+- **Blank cards in Windows Chrome.** Two changes:
+  - Any reveal block that is on screen is now shown through an IntersectionObserver, whatever the scroll path.
+  - Flip faces no longer use backface-visibility.
+
+  Not reproduced locally, so it still needs a check in the designer's browser.
+
 ## Waiting on Talin or the owner
 
 | # | Item | Effect until then |
@@ -38,7 +54,7 @@ Four review rounds on the `design-revisions-2` branch, merged into `main` as com
 | 2 | Article content: only the two titles exist ("The Disappearing Apprenticeship", "The Cost Centre Trap") | A placeholder "Sample article for layout preview" (Sanity id `sample-layout-preview`) is published for style review. **Delete it before launch** |
 | 3 | Resend account, `talindata.com` verified for sending, `RESEND_API_KEY` and `CONTACT_FROM` in Vercel | On talindata.com the Contact page shows an email button. On any other address (vercel.app) it shows the form and sends nothing. Since 2026-11-23 there is no "Preview" note, so the form shows the normal confirmation even though nothing is delivered |
 | 4 | Privacy notice for the form (personal data; PDPL). The content document has none | Should be added before the form goes live |
-| 5 | Open roles and how applications are received ("to be confirmed" in the document) | Careers links to cidconsulting.com/careers |
+| 5 | Open roles and how applications are received ("to be confirmed" in the document) | Careers lists roles published in Sanity, and says there are none when the list is empty |
 | 6 | Higher-resolution approved portraits (Ahmed's is 400 px) | Current photos, shown at small sizes |
 | 7 | Dalia's bio says "Co-Founder and Chairperson of CID Consulting"; her card says "Co-Founder & Chairperson". Used verbatim; worth confirming | — |
 | 8 | Point talindata.com at this site | The new site is live at talin-landing-page.vercel.app for review; talindata.com still serves the old landing page from another Vercel project |

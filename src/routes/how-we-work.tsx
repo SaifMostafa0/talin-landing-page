@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Wrench } from "lucide-react";
 
 import { ContactCta } from "../components/site/ContactCta";
 import { EngagementFlow } from "../components/site/EngagementFlow";
@@ -69,17 +69,11 @@ function HowWeWork() {
 
       <Section tone="mist" labelledBy="value-title">
         <SectionHeading id="value-title" title={valueMethod.headline} />
-        <div className="value-intro">
-          <p className="section-intro" data-reveal>
-            {valueMethod.introduction}
-          </p>
-          <blockquote className="value-quote" data-reveal>
-            <p>{valueMethod.principle}</p>
-          </blockquote>
+        <div className="value-intro" data-reveal>
+          <p>{valueMethod.introduction}</p>
+          <p className="value-intro__principle">{valueMethod.principle}</p>
+          <p>{valueMethod.offeringsNote}</p>
         </div>
-        <p className="value-note" data-reveal>
-          {valueMethod.offeringsNote}
-        </p>
         <ValueSlides />
       </Section>
 
@@ -181,31 +175,30 @@ function ValueSlides() {
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${phases.length}: ${phase.name}`}
           >
-            <span className="value-slide__letter" aria-hidden="true">
-              {phase.letter}
-            </span>
-            <div className="value-slide__meta">
-              <h3 className="value-slide__name">
-                <span className="sr-only">{phase.letter}: </span>
-                {phase.name}
-              </h3>
-              <dl className="value-slide__facts">
-                <div>
-                  <dt>Question.</dt>
-                  <dd>{phase.question}</dd>
-                </div>
-                <div>
-                  <dt>Decision gate.</dt>
-                  <dd>{phase.gate}</dd>
-                </div>
-                <div>
-                  <dt>Tools.</dt>
-                  <dd>{phase.tools}</dd>
-                </div>
-              </dl>
+            <header className="value-slide__head">
+              <div>
+                <h3 className="value-slide__name">
+                  <span className="sr-only">{phase.letter}: </span>
+                  {phase.name}
+                </h3>
+                <p className="value-slide__step">
+                  Phase {index + 1} of {phases.length}
+                </p>
+              </div>
+              <div className="value-slide__tools">
+                <p className="value-slide__label">Tools.</p>
+                <span className="value-slide__tool">
+                  <Wrench aria-hidden="true" size={15} strokeWidth={1.75} />
+                  {phase.tools}
+                </span>
+              </div>
+            </header>
+            <div className="value-slide__question">
+              <p className="value-slide__label">Question.</p>
+              <p className="value-slide__ask">{phase.question}</p>
             </div>
             <div className="value-slide__offerings">
-              <h4>Offerings in this phase</h4>
+              <h4 className="value-slide__label">Offerings in this phase</h4>
               <ul>
                 {phase.offerings.map(([name, copy]) => (
                   <li key={name}>
@@ -214,6 +207,10 @@ function ValueSlides() {
                 ))}
               </ul>
             </div>
+            <p className="value-slide__gate">
+              <span className="value-slide__label">Decision gate.</span>
+              <span className="value-slide__gate-text">{phase.gate}</span>
+            </p>
           </article>
         ))}
       </div>

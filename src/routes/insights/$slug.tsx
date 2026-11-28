@@ -4,7 +4,6 @@ import { ArrowLeft, Linkedin } from "lucide-react";
 import { ArticleBody } from "../../components/site/ArticleBody";
 import { ArticleCard } from "../../components/site/ArticleCard";
 import { ButtonLink } from "../../components/site/ButtonLink";
-import { ContactCta } from "../../components/site/ContactCta";
 import { HeroBackdrop } from "../../components/site/PageHero";
 import { Section } from "../../components/site/Section";
 import { SITE_URL, primaryCta } from "../../content/site";
@@ -97,8 +96,6 @@ function ArticlePage() {
           </div>
         </Section>
       )}
-
-      <ContactCta />
     </>
   );
 }

@@ -50,6 +50,23 @@ export function MotionController() {
 
     const show = (element: HTMLElement) => element.classList.add("is-revealed");
 
+    // Safety net: a tracked block that is inside the window is shown, whatever
+    // the scroll path was (smooth-scrolling drivers, capture tools, missed
+    // frames), so nothing stays blank in view. The bottom margin matches the
+    // entry line below, so a block is only ever armed while outside it.
+    const visible = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const element = entry.target as HTMLElement;
+          armed.delete(element);
+          eligible.delete(element);
+          show(element);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px" },
+    );
+
     const arm = (element: HTMLElement) => {
       eligible.delete(element);
       // Hide instantly: the block and its parts skip their fade-out.
@@ -62,6 +79,7 @@ export function MotionController() {
 
     const track = (element: HTMLElement) => {
       tracked.add(element);
+      visible.observe(element);
       // Stagger within the sibling group.
       const siblings = element.parentElement ? [...element.parentElement.children].filter((child) => child.hasAttribute("data-reveal")) : [element];
       element.style.setProperty("--reveal-order", String(Math.max(0, siblings.indexOf(element)) % 6));
@@ -141,6 +159,7 @@ export function MotionController() {
     mutations.observe(document.body, { childList: true, subtree: true });
     collect(document);
 
+
     // Page-sized jumps (capture tools stepping through the page, printing):
     // show everything at once and stop arming.
     let lastInput = 0;
@@ -194,6 +213,7 @@ export function MotionController() {
       window.removeEventListener("beforeprint", showEverything);
       window.removeEventListener("talin:page-change", onPageChange);
       mutations.disconnect();
+      visible.disconnect();
     };
   }, []);
 

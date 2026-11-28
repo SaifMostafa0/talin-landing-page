@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { ArticleCard, PlannedArticleCard } from "../../components/site/ArticleCard";
+import { ContactCta } from "../../components/site/ContactCta";
 import { PageHero } from "../../components/site/PageHero";
 import { Section } from "../../components/site/Section";
 import { plannedArticles } from "../../content/planned-articles";
@@ -74,6 +75,8 @@ function Insights() {
           </p>
         )}
       </Section>
+
+      <ContactCta />
     </>
   );
 }

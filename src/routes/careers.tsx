@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { RevealText } from "../components/site/Motion";
 import { PageHero } from "../components/site/PageHero";
 import { Section, SectionHeading } from "../components/site/Section";
-import { fallbackCareersUrl } from "../content/roles";
 import { fetchRoles } from "../lib/content/functions";
 import { seo } from "../lib/seo";
 
@@ -55,12 +54,9 @@ function Careers() {
             ))}
           </ul>
         ) : (
-          <div className="glass-card roles-empty" data-reveal>
-            <p>Open roles are listed on the CID Consulting careers page.</p>
-            <a className="button button--primary focus-ring" href={fallbackCareersUrl} target="_blank" rel="noreferrer">
-              View open roles <ArrowUpRight aria-hidden="true" size={17} />
-            </a>
-          </div>
+          <p className="empty-state" data-reveal>
+            There are no open roles at the moment.
+          </p>
         )}
       </Section>
     </>
