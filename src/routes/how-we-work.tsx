@@ -83,114 +83,184 @@ function HowWeWork() {
 }
 
 /*
- * VALUE phases as side-by-side slides: swipe or scroll sideways, or use the
- * letters and arrows. The letter for the slide in view stays highlighted.
+ * VALUE phases as tabs: the letters V A L U E share one blue, a bar slides under
+ * the selected one, and that phase opens on one navy panel.
  */
 function ValueSlides() {
   const phases = valueMethod.phases;
-  const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const letters = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const panel = useRef<HTMLDivElement>(null);
 
-  // The track is as tall as the slide in view, so short phases leave no empty space.
+  // Links to #phase-<name> open that phase.
   useEffect(() => {
-    const element = track.current;
-    const slide = element?.children[active] as HTMLElement | undefined;
-    if (!element || !slide) return;
-    const fit = () => {
-      element.style.height = `${slide.offsetHeight}px`;
-    };
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(slide);
-    return () => observer.disconnect();
-  }, [active]);
-
-  useEffect(() => {
-    const element = track.current;
-    if (!element) return;
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setActive(Math.round(element.scrollLeft / Math.max(1, element.clientWidth)));
-      });
-    };
-    element.addEventListener("scroll", onScroll, { passive: true });
-    // Links to #phase-<name> land on that slide.
     const target = phases.findIndex((phase) => `#phase-${phase.name.toLowerCase()}` === window.location.hash);
-    if (target > 0) element.scrollTo({ left: target * element.clientWidth });
-    return () => {
-      element.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
+    if (target > 0) setActive(target);
   }, [phases]);
 
-  const go = (index: number) => {
-    const element = track.current;
-    if (!element) return;
-    const next = Math.max(0, Math.min(phases.length - 1, index));
+  /*
+   * The panel is as tall as the selected phase. Animating height would re-lay-out the
+   * whole page on every frame, so the panel takes its larger size once and a clip-path
+   * (cheap to animate) slides its bottom edge from the old height to the new one.
+   */
+  useEffect(() => {
+    const box = panel.current;
+    const slide = box?.children[active] as HTMLElement | undefined;
+    if (!box || !slide) return;
+    const from = box.offsetHeight;
+    const to = slide.offsetHeight;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollTo({ left: next * element.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    let animation: Animation | undefined;
+    if (!box.style.height || reduce || from === to || typeof box.animate !== "function") {
+      box.style.height = `${to}px`;
+    } else {
+      const tall = Math.max(from, to);
+      const clip = (height: number) => `inset(-6rem 0 ${tall - height}px 0 round 0 0 1.5rem 1.5rem)`;
+      box.style.height = `${tall}px`;
+      box.classList.add("is-resizing");
+      animation = box.animate([{ clipPath: clip(from) }, { clipPath: clip(to) }], {
+        duration: 450,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      });
+      animation.onfinish = () => {
+        box.style.height = `${slide.offsetHeight}px`;
+        box.classList.remove("is-resizing");
+      };
+    }
+    // Later size changes (window resize, fonts loading) apply straight away.
+    const observer = new ResizeObserver(() => {
+      if (!animation || animation.playState === "finished") box.style.height = `${slide.offsetHeight}px`;
+    });
+    observer.observe(slide);
+    return () => {
+      observer.disconnect();
+      if (animation && animation.playState !== "finished") {
+        animation.cancel();
+        box.style.height = `${slide.offsetHeight}px`;
+        box.classList.remove("is-resizing");
+      }
+    };
+  }, [active]);
+
+  // Keep the bar under the selected letter, including after fonts load and on resize.
+  useEffect(() => {
+    const place = () => {
+      const letter = tabs.current[active]?.querySelector<HTMLElement>(".value-tab__letter");
+      const row = letters.current;
+      if (!letter || !row || !bar.current) return;
+      const box = letter.getBoundingClientRect();
+      bar.current.style.left = `${box.left - row.getBoundingClientRect().left}px`;
+      bar.current.style.width = `${box.width}px`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
+
+  const select = (index: number, focus = false) => {
+    const next = (index + phases.length) % phases.length;
+    if (focus) tabs.current[next]?.focus();
+    setActive(next);
   };
 
+  const navLabels = ["Previous", "Next", ...phases.map((item) => item.name)];
+  const previous = phases[active - 1];
+  const next = phases[active + 1];
+
   return (
-    <div className="value-slider" data-reveal>
-      <div className="value-controls">
-        <div className="value-dots" role="group" aria-label="Go to a VALUE phase">
-          {phases.map((phase, index) => (
-            <button
-              key={phase.letter}
-              type="button"
-              className="value-dot focus-ring"
-              aria-current={active === index ? "true" : undefined}
-              aria-label={phase.name}
-              onClick={() => go(index)}
-            >
-              {phase.letter}
-            </button>
-          ))}
-        </div>
-        <div className="value-arrows">
-          <button type="button" className="value-arrow focus-ring" aria-label="Previous phase" disabled={active === 0} onClick={() => go(active - 1)}>
-            <ArrowLeft aria-hidden="true" size={20} />
+    <div className="value-tabs" data-reveal>
+      <div className="value-letters" role="tablist" aria-label="VALUE phases" ref={letters}>
+        {phases.map((item, index) => (
+          <button
+            key={item.letter}
+            ref={(element) => {
+              tabs.current[index] = element;
+            }}
+            type="button"
+            role="tab"
+            id={`value-tab-${index}`}
+            aria-selected={active === index}
+            aria-controls={`value-panel-${index}`}
+            tabIndex={active === index ? 0 : -1}
+            className="value-tab focus-ring"
+            onClick={() => select(index)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight") {
+                event.preventDefault();
+                select(active + 1, true);
+              }
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                select(active - 1, true);
+              }
+            }}
+          >
+            <span className="value-tab__letter" aria-hidden="true">
+              {item.letter}
+            </span>
+            <span className="value-tab__name">{item.name}</span>
+          </button>
+        ))}
+        <span className="value-letters__bar" ref={bar} aria-hidden="true" />
+      </div>
+
+      <div className="value-nav">
+        <div className="value-nav__buttons">
+          <button
+            type="button"
+            className="value-nav__button focus-ring"
+            disabled={!previous}
+            aria-label={previous ? `Previous phase: ${previous.name}` : "Previous phase"}
+            onClick={() => select(active - 1)}
+          >
+            <ArrowLeft aria-hidden="true" size={18} />
+            <NavLabel labels={navLabels} current={previous?.name ?? "Previous"} />
           </button>
           <button
             type="button"
-            className="value-arrow focus-ring"
-            aria-label="Next phase"
-            disabled={active === phases.length - 1}
-            onClick={() => go(active + 1)}
+            className="value-nav__button focus-ring"
+            disabled={!next}
+            aria-label={next ? `Next phase: ${next.name}` : "Next phase"}
+            onClick={() => select(active + 1)}
           >
-            <ArrowRight aria-hidden="true" size={20} />
+            <NavLabel labels={navLabels} current={next?.name ?? "Next"} />
+            <ArrowRight aria-hidden="true" size={18} />
           </button>
         </div>
       </div>
-      <div className="value-slides" ref={track} tabIndex={0} role="region" aria-label="VALUE phases. Scroll sideways to move between them.">
+
+      {/*
+        Every phase is rendered; only the selected one is in the flow and visible, and the
+        panel eases to its height when the phase changes.
+      */}
+      <div className="value-panel" ref={panel}>
         {phases.map((phase, index) => (
-          <article
+          <div
             key={phase.letter}
-            id={`phase-${phase.name.toLowerCase()}`}
-            className="value-slide"
-            aria-roledescription="slide"
-            aria-label={`${index + 1} of ${phases.length}: ${phase.name}`}
+            id={`value-panel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`value-tab-${index}`}
+            aria-hidden={active !== index}
+            inert={active !== index}
+            className={`value-slide${active === index ? " is-active" : ""}`}
           >
             <header className="value-slide__head">
-              <div>
-                <h3 className="value-slide__name">
-                  <span className="sr-only">{phase.letter}: </span>
-                  {phase.name}
-                </h3>
-                <p className="value-slide__step">
-                  Phase {index + 1} of {phases.length}
-                </p>
-              </div>
+              <h3 className="value-slide__name" id={`phase-${phase.name.toLowerCase()}`}>
+                {phase.name}
+              </h3>
               <div className="value-slide__tools">
                 <p className="value-slide__label">Tools.</p>
-                <span className="value-slide__tool">
-                  <Wrench aria-hidden="true" size={15} strokeWidth={1.75} />
-                  {phase.tools}
-                </span>
+                <div className="value-slide__tags">
+                  {phase.tools.split(", ").map((tool) => (
+                    <span key={tool} className="value-slide__tool">
+                      <Wrench aria-hidden="true" size={18} strokeWidth={1.6} />
+                      {tool}
+                    </span>
+                  ))}
+                </div>
               </div>
             </header>
             <div className="value-slide__question">
@@ -202,7 +272,8 @@ function ValueSlides() {
               <ul>
                 {phase.offerings.map(([name, copy]) => (
                   <li key={name}>
-                    <strong>{name}.</strong> {copy}
+                    <strong>{name}</strong>
+                    <span>{copy}</span>
                   </li>
                 ))}
               </ul>
@@ -211,9 +282,25 @@ function ValueSlides() {
               <span className="value-slide__label">Decision gate.</span>
               <span className="value-slide__gate-text">{phase.gate}</span>
             </p>
-          </article>
+          </div>
         ))}
       </div>
     </div>
+  );
+}
+
+/*
+ * Every possible label sits in the same grid cell and only the current one shows,
+ * so both arrow buttons are as wide as the longest name and never change size.
+ */
+function NavLabel({ labels, current }: { labels: string[]; current: string }) {
+  return (
+    <span className="value-nav__label" aria-hidden="true">
+      {labels.map((label) => (
+        <span key={label} className={label === current ? undefined : "is-sizer"}>
+          {label}
+        </span>
+      ))}
+    </span>
   );
 }

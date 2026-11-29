@@ -143,7 +143,7 @@ textarea:focus-visible {
   line-height: 1.65;
 }
 
-.section-heading { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+.section-heading { margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem); }
 .section-heading--center { text-align: center; }
 .section-heading--center .section-title,
 .section-heading--center .section-intro { margin-inline: auto; }
@@ -247,7 +247,7 @@ textarea:focus-visible {
 }
 .button--ghost-light:hover { border-color: var(--light-blue); background: #ffffff1f; transform: translateY(-2px); }
 
-.section-actions { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.section-actions { margin-top: clamp(1.5rem, 3vw, 2rem); }
 .section-actions--center { display: flex; justify-content: center; }
 
 /* ---------- Logo ---------- */
@@ -423,7 +423,7 @@ textarea:focus-visible {
 }
 
 .hero--home { min-height: min(100svh, 62rem); }
-.hero--page { min-height: clamp(24rem, 58svh, 34rem); padding-bottom: 4.5rem; }
+.hero--page { min-height: clamp(20rem, 46svh, 28rem); padding-bottom: 3.5rem; }
 .hero--article { min-height: 0; padding-bottom: 3.5rem; }
 
 /* Backdrop: the field image, with a slow drift and gentle pointer parallax. */
@@ -504,7 +504,7 @@ textarea:focus-visible {
 
 .section {
   position: relative;
-  padding-block: clamp(4.5rem, 3rem + 5vw, 7rem);
+  padding-block: clamp(3.25rem, 2.25rem + 3.2vw, 5rem);
 }
 .section--flush-bottom { padding-bottom: 0; }
 
@@ -966,7 +966,7 @@ textarea:focus-visible {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(4rem, 3rem + 3vw, 5.75rem);
+  padding-block: clamp(3rem, 2.25rem + 2.5vw, 4.5rem);
   background: #06164f linear-gradient(105deg, #030e3fc4 0%, #061b61a3 48%, #030e3f80 100%), url("./assets/bg/hero-field.webp") center / cover no-repeat;
   color: #fff;
 }
@@ -1468,79 +1468,94 @@ textarea:focus-visible {
 .receive-card li svg { margin-top: 0.25rem; color: var(--royal-blue); }
 .receive-card strong { color: var(--ink); font-weight: 700; }
 
-/* VALUE: intro beside a quiet quote, then the phases as slides. */
-/* The long title gets the full width (two lines on desktop); the intro and the quote sit side by side under it. */
-#value-title { max-width: 32ch; }
+/* VALUE: the intro with its principle in bold, then the phases as letter tabs over one navy panel. */
+#value-title { max-width: none; }
 /* Intro, the principle in bold, then the note: the outer lines share one size and colour. Spread wide so they don't bunch up. */
-.value-intro { display: grid; gap: 1.1rem; max-width: 60rem; margin-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+.value-intro { display: grid; gap: 0.85rem; max-width: 60rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .value-intro p { margin: 0; color: var(--ink-muted); font-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.15rem); line-height: 1.65; }
 .value-intro .value-intro__principle { color: var(--ink-strong); font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.6rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
 
-.value-slides {
-  display: grid;
-  grid-auto-columns: 100%;
-  grid-auto-flow: column;
-  align-items: start;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: var(--deep-navy);
-  transition: height 450ms var(--ease-out);
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  border-radius: 1.6rem;
-  box-shadow: 0 26px 60px #00144d33;
-  scrollbar-width: none;
-}
-.value-slides::-webkit-scrollbar { display: none; }
-.value-slide {
-  display: grid;
-  align-content: start;
-  gap: clamp(1.75rem, 3vw, 2.5rem);
-  padding: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
-  background: radial-gradient(90% 80% at 0% 0%, #2f6fd8cc, transparent 60%), linear-gradient(165deg, #10208a, var(--deep-navy) 65%);
-  color: #fff;
-  scroll-snap-align: start;
-}
-.value-slide__label { margin: 0; color: #c9d8f5b3; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.01em; }
-.value-slide__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem 2rem; padding-bottom: clamp(1.5rem, 2.5vw, 2rem); border-bottom: 1px solid #ffffff1f; }
-.value-slide__name { margin: 0; font-family: var(--font-display); font-size: clamp(2.4rem, 1.8rem + 2.2vw, 3.5rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
-.value-slide__step { margin: 0.6rem 0 0; color: #c9d8f5b3; font-size: 0.8rem; }
-.value-slide__tools { display: grid; justify-items: start; gap: 0.5rem; }
-.value-slide__tool { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1rem; border: 1px solid #ffffff2e; border-radius: 0.6rem; background: #ffffff0f; color: #fff; font-size: 0.95rem; font-weight: 600; }
-.value-slide__tool svg { color: #c9d8f5; }
-.value-slide__question { display: grid; gap: 0.75rem; }
-.value-slide__ask { max-width: 24ch; margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
-.value-slide__offerings .value-slide__label { margin-bottom: 0.25rem; }
-.value-slide__offerings ul { display: grid; column-gap: clamp(2rem, 4vw, 3rem); margin: 0; padding: 0; list-style: none; }
-@media (min-width: 900px) { .value-slide__offerings ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.value-slide__offerings li { padding: 1rem 0; border-top: 1px solid #ffffff1f; color: #c9d8f5d9; font-size: 0.95rem; line-height: 1.6; }
-.value-slide__offerings strong { color: #fff; font-weight: 600; }
-.value-slide__gate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.1rem; margin: 0; padding: clamp(1rem, 2vw, 1.35rem) clamp(1.25rem, 2.5vw, 1.6rem); border-radius: 0.8rem; background: #fff; box-shadow: 0 12px 30px #00072d40; }
-.value-slide__gate .value-slide__label { color: var(--ink-muted); }
-.value-slide__gate-text { color: var(--talin-blue); font-family: var(--font-display); font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem); font-weight: 400; letter-spacing: -0.01em; }
+/* Title and intro follow the page edge like every other section; the letters and panel are a centred block, so the panel reads closer to a square than a wide strip. */
+.value-tabs { max-width: 60rem; margin-inline: auto; }
 
-/* Controls sit above the slides so they stay put when the slider changes height. */
-.value-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
-.value-dots, .value-arrows { display: flex; gap: 0.5rem; }
-.value-dot, .value-arrow {
-  display: grid;
-  width: 3.25rem;
-  height: 3.25rem;
-  place-items: center;
-  border: 1px solid #0a008733;
-  border-radius: 50%;
+/* Letters V A L U E as tabs, all one blue; the selected one is full strength with a bar under it. */
+.value-letters { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 0.85rem; border-bottom: 1px solid #0a00871f; }
+.value-tab { display: grid; justify-items: start; gap: 0.4rem; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.value-tab__letter { color: var(--royal-blue); font-family: var(--font-display); font-size: clamp(2.6rem, 1.5rem + 3.6vw, 4.25rem); font-weight: 200; line-height: 0.85; opacity: 0.35; transition: opacity 500ms var(--ease-out); }
+.value-tab__name { color: var(--ink-muted); font-size: 0.9rem; font-weight: 600; transition: color 500ms ease; }
+.value-tab[aria-selected="true"] .value-tab__letter { opacity: 1; }
+.value-tab[aria-selected="true"] .value-tab__name { color: var(--ink-strong); }
+@media (hover: hover) { .value-tab:not([aria-selected="true"]):hover .value-tab__letter { opacity: 0.75; } }
+.value-letters__bar { position: absolute; bottom: -1px; left: 0; width: 0; height: 3px; background: var(--royal-blue); transition: left 600ms var(--ease-out), width 600ms var(--ease-out); }
+@media (max-width: 420px) { .value-tab__name { font-size: 0.72rem; } }
+
+/* Above the panel on the right: arrows named for the phase they go to, both the same width. */
+.value-nav { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+.value-nav__buttons { display: flex; gap: 0.5rem; }
+.value-nav__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid #0a008726;
+  border-radius: 999px;
   background: #ffffffb3;
   color: var(--talin-blue);
-  font: 700 1.15rem/1 var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 300ms var(--ease-out), box-shadow 300ms ease;
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, transform 300ms var(--ease-out);
 }
-.value-dot[aria-current="true"] { border-color: var(--talin-blue); background: linear-gradient(150deg, var(--royal-blue), var(--talin-blue)); color: #fff; box-shadow: 0 10px 24px #0a008740; }
-.value-arrow:disabled { cursor: default; opacity: 0.4; }
-@media (hover: hover) {
-  .value-dot:not([aria-current="true"]):hover, .value-arrow:not(:disabled):hover { border-color: var(--royal-blue); background: #fff; transform: translateY(-2px); }
+.value-nav__button:disabled { cursor: default; opacity: 0.4; }
+/* All labels share one cell: the hidden ones only set the width, the current one is centred in it. */
+.value-nav__label { display: grid; justify-items: center; }
+.value-nav__label > span { grid-area: 1 / 1; }
+.value-nav__label > .is-sizer { visibility: hidden; }
+@media (hover: hover) { .value-nav__button:not(:disabled):hover { border-color: var(--royal-blue); background: #fff; transform: translateY(-1px); } }
+@media (max-width: 420px) { .value-nav__button { padding: 0 0.85rem; font-size: 0.85rem; } }
+
+/* One navy panel with a soft blue glow in the top corner, the same for every phase. */
+.value-panel { position: relative; isolation: isolate; overflow: clip; margin-top: 0.85rem; border-radius: 1.5rem; background: linear-gradient(155deg, #0b1680, var(--deep-navy) 62%); box-shadow: 0 26px 60px #00144d33; color: #fff; }
+.value-panel::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(60% 70% at 0% 0%, var(--royal-blue), transparent 70%); content: ""; opacity: 0.5; }
+/* The panel fits the selected phase (script slides its bottom edge with a clip-path, not a height animation); the other phases sit on top, hidden, and cross-fade in place. */
+.value-panel.is-resizing { will-change: clip-path; }
+.value-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 100%;
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  padding: clamp(1.25rem, 0.9rem + 1.8vw, 2.5rem);
+  opacity: 0;
+  transform: translateY(8px);
+  visibility: hidden;
+  transition: opacity 300ms ease, transform 450ms var(--ease-out), visibility 0s linear 450ms;
 }
-@media (max-width: 420px) { .value-controls { flex-wrap: nowrap; gap: 0.5rem; } .value-dots, .value-arrows { gap: 0.35rem; } .value-dot, .value-arrow { width: 2.6rem; height: 2.6rem; font-size: 1rem; } }
+.value-slide.is-active { position: relative; opacity: 1; transform: none; visibility: visible; transition: opacity 350ms ease 150ms, transform 450ms var(--ease-out) 150ms, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .value-slide, .value-slide.is-active { transform: none; transition: none; } }
+.value-slide__label { margin: 0; color: #8f9bc6; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; }
+.value-slide__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-bottom: clamp(1rem, 2vw, 1.5rem); border-bottom: 1px solid #a2d0fa24; }
+.value-slide__name { margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.value-slide__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+.value-slide__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.value-slide__tool { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.55rem 1rem 0.55rem 0.75rem; border: 1px solid #a2d0fa73; border-radius: 0.75rem; background: #a2d0fa1f; color: #fff; font-size: 0.98rem; font-weight: 600; }
+.value-slide__tool svg { flex: none; color: #99ccff; }
+
+/* In order: the question, the offerings in two columns, then the decision gate as the band that closes the phase. */
+.value-slide__question { display: grid; gap: 0.5rem; }
+.value-slide__ask { margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.25; text-wrap: pretty; }
+.value-slide__gate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin: 0; padding: 1rem 1.4rem; border-radius: 0.875rem; background: #fff; }
+.value-slide__gate .value-slide__label { color: var(--ink-muted); }
+.value-slide__gate-text { color: var(--deep-navy); font-family: var(--font-display); font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); font-weight: 400; line-height: 1.35; }
+.value-slide__offerings .value-slide__label { margin-bottom: 0.35rem; }
+.value-slide__offerings ul { display: grid; column-gap: clamp(1.5rem, 3vw, 2.5rem); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 761px) { .value-slide__offerings ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.value-slide__offerings li { display: grid; align-content: start; gap: 0.2rem; padding: 0.8rem 0; border-top: 1px solid #a2d0fa24; }
+.value-slide__offerings strong { color: #fff; font-size: 1.05rem; font-weight: 600; }
+.value-slide__offerings span { color: #c3cceb; font-size: 0.98rem; line-height: 1.55; }
 
 /* ---------- Insights article ---------- */
 
