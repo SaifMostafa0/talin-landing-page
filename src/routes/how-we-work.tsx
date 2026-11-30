@@ -121,7 +121,7 @@ function ValueSlides() {
       box.style.height = `${tall}px`;
       box.classList.add("is-resizing");
       animation = box.animate([{ clipPath: clip(from) }, { clipPath: clip(to) }], {
-        duration: 450,
+        duration: 340,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
       });
       animation.onfinish = () => {

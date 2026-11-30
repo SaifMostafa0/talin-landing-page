@@ -1012,11 +1012,12 @@ textarea:focus-visible {
 .cid-figures__value { color: #fff; font-family: var(--font-display); font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
 .cid-figures__label { color: var(--on-dark-muted); font-size: 1rem; line-height: 1.4; }
 @media (min-width: 720px) {
-  .cid-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cid-figures__item + .cid-figures__item { padding-left: clamp(1.25rem, 3vw, 2.5rem); border-left: 1px solid #99ccff33; }
+  /* Columns hug their figures so the three read as one group, not spread across the row. */
+  .cid-figures { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .cid-figures__item + .cid-figures__item { padding-left: clamp(1.5rem, 3vw, 3rem); border-left: 1px solid #99ccff33; }
 }
 @media (min-width: 960px) {
-  .cid-story__top { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 6rem); }
+  .cid-story__top { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 4vw, 4rem); }
 }
 .cid-story__copy p { max-width: 72rem; margin: 0; color: #fff; font-family: var(--font-display); font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.4; text-wrap: pretty; }
 
@@ -1211,7 +1212,11 @@ textarea:focus-visible {
   gap: 0.75rem;
   padding: clamp(1.4rem, 1.1rem + 0.8vw, 1.75rem) clamp(1.4rem, 1.1rem + 0.8vw, 1.75rem) 3.75rem;
   border-radius: var(--radius-card);
-  transition: transform 800ms cubic-bezier(0.2, 0.75, 0.2, 1), visibility 0s linear 300ms;
+  /*
+   * A symmetric ease, so the card is edge-on (90deg) exactly halfway through; the faces
+   * swap at that moment, so the front is never seen mirrored.
+   */
+  transition: transform 640ms cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear 320ms;
 }
 .flip__face--front {
   border: 1px solid #ffffffd9;
@@ -1481,12 +1486,12 @@ textarea:focus-visible {
 /* Letters V A L U E as tabs, all one blue; the selected one is full strength with a bar under it. */
 .value-letters { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 0.85rem; border-bottom: 1px solid #0a00871f; }
 .value-tab { display: grid; justify-items: start; gap: 0.4rem; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
-.value-tab__letter { color: var(--royal-blue); font-family: var(--font-display); font-size: clamp(2.6rem, 1.5rem + 3.6vw, 4.25rem); font-weight: 200; line-height: 0.85; opacity: 0.35; transition: opacity 500ms var(--ease-out); }
-.value-tab__name { color: var(--ink-muted); font-size: 0.9rem; font-weight: 600; transition: color 500ms ease; }
+.value-tab__letter { color: var(--royal-blue); font-family: var(--font-display); font-size: clamp(2.6rem, 1.5rem + 3.6vw, 4.25rem); font-weight: 200; line-height: 0.85; opacity: 0.35; transition: opacity 300ms var(--ease-out); }
+.value-tab__name { color: var(--ink-muted); font-size: 0.9rem; font-weight: 600; transition: color 300ms ease; }
 .value-tab[aria-selected="true"] .value-tab__letter { opacity: 1; }
 .value-tab[aria-selected="true"] .value-tab__name { color: var(--ink-strong); }
 @media (hover: hover) { .value-tab:not([aria-selected="true"]):hover .value-tab__letter { opacity: 0.75; } }
-.value-letters__bar { position: absolute; bottom: -1px; left: 0; width: 0; height: 3px; background: var(--royal-blue); transition: left 600ms var(--ease-out), width 600ms var(--ease-out); }
+.value-letters__bar { position: absolute; bottom: -1px; left: 0; width: 0; height: 3px; background: var(--royal-blue); transition: left 380ms var(--ease-out), width 380ms var(--ease-out); }
 @media (max-width: 420px) { .value-tab__name { font-size: 0.72rem; } }
 
 /* Above the panel on the right: arrows named for the phase they go to, both the same width. */
@@ -1532,9 +1537,10 @@ textarea:focus-visible {
   opacity: 0;
   transform: translateY(8px);
   visibility: hidden;
-  transition: opacity 300ms ease, transform 450ms var(--ease-out), visibility 0s linear 450ms;
+  transition: opacity 160ms ease-out, transform 0s linear 160ms, visibility 0s linear 160ms;
 }
-.value-slide.is-active { position: relative; opacity: 1; transform: none; visibility: visible; transition: opacity 350ms ease 150ms, transform 450ms var(--ease-out) 150ms, visibility 0s; }
+/* The next phase starts fading in while the last one is still leaving, so there is no blank beat. */
+.value-slide.is-active { position: relative; opacity: 1; transform: none; visibility: visible; transition: opacity 260ms ease-out 60ms, transform 340ms var(--ease-out) 60ms, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .value-slide, .value-slide.is-active { transform: none; transition: none; } }
 .value-slide__label { margin: 0; color: #8f9bc6; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; }
 .value-slide__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-bottom: clamp(1rem, 2vw, 1.5rem); border-bottom: 1px solid #a2d0fa24; }

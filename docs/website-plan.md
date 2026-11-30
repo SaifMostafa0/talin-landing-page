@@ -47,6 +47,15 @@ From the designer's annotated screenshots in the internal WhatsApp group.
 
   Not reproduced locally, so it still needs a check in the designer's browser.
 
+## Design revisions (2026-11-30 feedback)
+
+From the designer's messages in the internal WhatsApp group.
+
+- **Flip cards.** For a moment the card showed its front mirrored before the back appeared. The flip now uses a symmetric ease, so the card is edge-on exactly halfway through, when the faces swap (640 ms, was 800 ms).
+- **VALUE slides.** Moving between phases felt slow and stuck. The next phase now starts fading in while the last one leaves, so there is no blank beat. The letter tabs and the bar under them follow faster too.
+- **Gap.** The About figures hug their numbers instead of spreading across the row, and the gap between the logo and the story is smaller. The screenshot was not in the chat export, so this is a best reading of which gap was meant; confirm with the designer.
+- Not reproduced in Windows Chrome, where the flip glitch was seen; check there.
+
 ## Waiting on Talin or the owner
 
 | # | Item | Effect until then |
