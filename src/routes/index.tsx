@@ -93,7 +93,7 @@ function Home() {
       </Section>
 
       <Section tone="pastel" labelledBy="modes-title">
-        <SectionHeading id="modes-title" title="Two connected modes" />
+        <SectionHeading id="modes-title" title="Two Connected Modes" />
         <div className="seam" data-reveal>
           {connectedModes.map((mode, index) => (
             <article key={mode.title} className={`seam__half seam__half--${index === 0 ? "advisory" : "delivery"}`}>
@@ -113,7 +113,7 @@ function Home() {
       </Section>
 
       <Section tone="mist" labelledBy="offering-title">
-        <SectionHeading id="offering-title" title="Our service offering" intro={serviceOfferingIntro} />
+        <SectionHeading id="offering-title" title="Our Service Offering" intro={serviceOfferingIntro} />
         <div data-reveal>
           <ServiceTiles />
         </div>
@@ -142,7 +142,7 @@ function Home() {
 
         <SectionHeading
           id="home-flow-title"
-          title="How we work"
+          title="How We Work"
           intro="Every engagement moves through five steps, from understanding the goal to sustaining what works."
         />
         <EngagementFlow />
@@ -157,7 +157,7 @@ function Home() {
         <Section tone="pastel" labelledBy="insights-title">
           <SectionHeading
             id="insights-title"
-            title="Latest insights"
+            title="Latest Insights"
             intro="Ideas and perspectives on turning technology investment into measurable business value."
           />
           <div className="article-grid">
@@ -177,7 +177,7 @@ function Home() {
       )}
 
       <Section tone="white" labelledBy="minds-title">
-        <SectionHeading id="minds-title" title="The minds behind Talin" />
+        <SectionHeading id="minds-title" title="The Minds Behind Talin" />
         <ul className="people-grid">
           <li className="person-tile" data-reveal>
             <img className="person-tile__portrait" src={ahmedPortrait} alt="Portrait of Ahmed Salama" width={400} height={400} loading="eager" decoding="async" />

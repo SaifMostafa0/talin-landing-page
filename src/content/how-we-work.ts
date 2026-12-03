@@ -1,7 +1,7 @@
 // Source: Talin Website Content v1.3 — How we work §1–5.
 
 export const howWeWorkHero = {
-  headline: "How we work",
+  headline: "How We Work",
   subheading: "Advisory and delivery, working as one team.",
 } as const;
 
@@ -10,17 +10,17 @@ export type PrincipleId = "business-first" | "tech-agnostic" | "people-centered"
 export const principles: { id: PrincipleId; title: string; copy: string }[] = [
   {
     id: "business-first",
-    title: "Business-first philosophy",
+    title: "Business-First Philosophy",
     copy: "We start with the business problem, not the technology. Every engagement is judged by the business value it creates, not the sophistication of the tools involved.",
   },
   {
     id: "tech-agnostic",
-    title: "Tech-agnostic stance",
+    title: "Tech-Agnostic Stance",
     copy: "We recommend what is right for the business, not what is easiest for us to sell. Our recommendations are independent of any single vendor or platform.",
   },
   {
     id: "people-centered",
-    title: "People-centered delivery",
+    title: "People-Centered Delivery",
     copy: "We treat people and communication as part of delivery, not an afterthought to it. Every implementation includes deliberate change management, so the teams who use what we build are ready and equipped to adopt it.",
   },
 ];
@@ -52,7 +52,7 @@ export const clientsReceive = [
 ] as const;
 
 export const valueMethod = {
-  headline: "VALUE: five phases, each closed by a decision gate",
+  headline: "VALUE: Five Phases, Each Closed By a Decision Gate",
   introduction:
     "VALUE is the methodology Talin uses to deliver specific projects. It works within the engagement flow, which is Talin's higher-level approach.",
   principle: "Value sets the baseline. Evidence measures against it. Every phase ends in a decision, not a report.",

@@ -26,7 +26,7 @@ function HowWeWork() {
       <PageHero headline={howWeWorkHero.headline} subheading={howWeWorkHero.subheading} />
 
       <Section tone="pastel" labelledBy="partner-title">
-        <SectionHeading id="partner-title" title="How we partner" />
+        <SectionHeading id="partner-title" title="How We Partner" />
         <div className="principle-grid">
           {principles.map((principle) => {
             const Icon = principleIcons[principle.id];
@@ -42,7 +42,7 @@ function HowWeWork() {
       </Section>
 
       <Section tone="white" labelledBy="receive-title">
-        <SectionHeading id="receive-title" title="What clients receive" />
+        <SectionHeading id="receive-title" title="What Clients Receive" />
         <div className="receive-grid">
           {clientsReceive.map((group) => (
             <article key={group.title} className="glass-card receive-card" data-reveal>
@@ -63,7 +63,7 @@ function HowWeWork() {
       </Section>
 
       <Section tone="navy" labelledBy="flow-title">
-        <SectionHeading id="flow-title" title="Engagement flow" />
+        <SectionHeading id="flow-title" title="Engagement Flow" />
         <EngagementFlow />
       </Section>
 
@@ -268,7 +268,7 @@ function ValueSlides() {
               <p className="value-slide__ask">{phase.question}</p>
             </div>
             <div className="value-slide__offerings">
-              <h4 className="value-slide__label">Offerings in this phase</h4>
+              <h4 className="value-slide__label">Offerings In This Phase</h4>
               <ul>
                 {phase.offerings.map(([name, copy]) => (
                   <li key={name}>

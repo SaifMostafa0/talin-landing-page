@@ -61,7 +61,7 @@ export type ValueId =
   | "business-value";
 
 export const values: { id: ValueId; title: string; copy: string }[] = [
-  { id: "human-centricity", title: "Human-centricity", copy: "People are at the center of every transformation." },
+  { id: "human-centricity", title: "Human-Centricity", copy: "People are at the center of every transformation." },
   { id: "foresight", title: "Foresight", copy: "Anticipating trends and future-proofing solutions." },
   { id: "intelligence", title: "Intelligence", copy: "Data-driven, rigorous analysis." },
   { id: "partnership", title: "Partnership", copy: "Collaborative, long-term relationships." },
@@ -72,15 +72,15 @@ export const values: { id: ValueId; title: string; copy: string }[] = [
   },
   {
     id: "business-value",
-    title: "Business value",
+    title: "Business Value",
     copy: "Measurable, sustainable business outcomes, the central driver of our work.",
   },
 ];
 
-export const valuesHeadline = "Six values guide how we work.";
+export const valuesHeadline = "Six Values Guide How We Work.";
 
 export const commitments = {
-  headline: "Our commitments to every client",
+  headline: "Our Commitments to Every Client",
   intro:
     "Talin partners with organizations to turn data, BI, AI, digital capabilities, and people readiness into better decisions, stronger execution, new opportunities, and long-term competitive advantage.",
   items: ["Measurable Impact", "Business Value", "Sustainable Growth", "Human-Centric Delivery"],

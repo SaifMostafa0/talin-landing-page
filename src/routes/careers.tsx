@@ -27,7 +27,7 @@ function Careers() {
 
   return (
     <>
-      <PageHero headline="Careers at Talin" />
+      <PageHero headline="Careers At Talin" />
 
       <Section tone="pastel" labelledBy="careers-intro" className="section--flush-bottom">
         <h2 id="careers-intro" className="sr-only">
@@ -39,7 +39,7 @@ function Careers() {
       </Section>
 
       <Section tone="pastel" labelledBy="roles-title">
-        <SectionHeading id="roles-title" title="Open roles" />
+        <SectionHeading id="roles-title" title="Open Roles" />
         {roles.length > 0 ? (
           <ul className="role-list">
             {roles.map((role) => (

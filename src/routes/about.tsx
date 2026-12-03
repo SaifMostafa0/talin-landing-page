@@ -55,7 +55,7 @@ function About() {
       </Section>
 
       <Section tone="mist" labelledBy="vision-title">
-        <SectionHeading id="vision-title" title="Vision and mission" />
+        <SectionHeading id="vision-title" title="Vision and Mission" />
         <div className="panes">
           <article className="pane" data-reveal>
             <h3 className="eyebrow">Vision</h3>
@@ -133,7 +133,7 @@ function About() {
       </Section>
 
       <Section tone="white" id="leadership" labelledBy="leadership-title">
-        <SectionHeading id="leadership-title" title="The minds behind Talin" />
+        <SectionHeading id="leadership-title" title="The Minds Behind Talin" />
         <div className="profile-grid">
           <Profile name={people.ahmed.name} role={people.ahmed.role} bio={people.ahmed.bio} linkedin={people.ahmed.linkedin}>
             <img src={ahmedPortrait} alt="Portrait of Ahmed Salama" width={400} height={400} loading="eager" decoding="async" />

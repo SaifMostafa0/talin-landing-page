@@ -135,7 +135,7 @@ export const acrossAllPhases = {
 
 export type PillarId = "strategy" | "data" | "ai" | "commercial" | "people";
 
-export const pillarsHeadline = "Advisory and delivery, end to end. Five connected pillars.";
+export const pillarsHeadline = "Advisory and Delivery, End to End. Five Connected Pillars.";
 
 export const pillars: { id: PillarId; title: string; copy: string }[] = [
   {

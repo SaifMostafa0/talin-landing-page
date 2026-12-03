@@ -31,7 +31,7 @@ export const contactDetails = {
 } as const;
 
 export const contactCta = {
-  headline: "Where could this create the most value for your business?",
+  headline: "Where Could This Create The Most Value For Your Business?",
   copy: "We'd love to explore what this could look like for your organization.",
   button: "Get in touch",
 } as const;
@@ -67,7 +67,7 @@ export const connectedModes = [
 ] as const;
 
 export const whoWeAre = {
-  title: "Who we are",
+  title: "Who We Are",
   paragraphs: [
     "Talin is the data, AI, business intelligence, and digital strategy company launched by CID Consulting. We work with leadership teams to turn technology and digital investments into business results, starting from the business priority and following it through to adoption.",
     "We begin in Egypt and are built to serve organizations across the region.",

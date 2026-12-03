@@ -696,7 +696,11 @@ textarea:focus-visible {
 .tile__copy { margin: 0; color: #dcecff; font-size: 1.05rem; line-height: 1.6; }
 
 @media (min-width: 860px) {
-  .tiles { flex-direction: row; height: clamp(30rem, 26rem + 8vw, 34rem); }
+  /* The row is a size container so the open tile's text can be sized to the
+     open tile's final width (4.2 of 11.2 shares, less the 7 gaps). Sizing it to
+     the row, not the tile, keeps the text from reflowing while the width animates,
+     and keeps it inside the tile when browser zoom narrows the viewport. */
+  .tiles { flex-direction: row; height: clamp(30rem, 26rem + 8vw, 34rem); container-type: inline-size; }
   .tile { flex: 1 1 0; min-width: 0; transition: flex-grow 700ms var(--ease-out); }
   .tile.is-open { flex-grow: 4.2; }
   .tile__button { position: absolute; inset: 0; display: block; padding: 1.75rem 1.25rem; }
@@ -725,8 +729,9 @@ textarea:focus-visible {
     transition: opacity 350ms ease, transform 600ms var(--ease-out);
   }
   .tile.is-open .tile__panel { padding: 2rem; opacity: 1; transform: none; transition-delay: 300ms; }
-  .tile__title { width: min(26rem, calc(100vw - 4rem)); }
-  .tile__copy { width: min(26rem, calc(100vw - 4rem)); }
+  .tile__title,
+  .tile__copy { width: min(26rem, calc((100cqw - 3.5rem) * 4.2 / 11.2 - 4rem)); overflow-wrap: break-word; }
+  .tile__title { font-size: clamp(1.35rem, 1.2rem + 1vw, 2.1rem); }
   .tile:not(.is-open):hover { filter: brightness(1.12); }
 }
 

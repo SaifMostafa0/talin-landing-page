@@ -28,7 +28,7 @@ function Contact() {
 
   return (
     <>
-      <PageHero headline="Let's talk" subheading="Tell us what you are working on, and we will tell you how we can help." />
+      <PageHero headline="Let's Talk" subheading="Tell us what you are working on, and we will tell you how we can help." />
 
       <Section tone="pastel" className="contact-section">
         <div className="contact-layout">
@@ -47,7 +47,7 @@ function Contact() {
 
           <aside className="contact-details" aria-labelledby="details-title" data-reveal>
             <h2 id="details-title" className="sr-only">
-              Contact details
+              Contact Details
             </h2>
             <Detail icon={<Mail />} label="Email">
               <a className="focus-ring" href={`mailto:${contactDetails.email}`}>
@@ -159,7 +159,7 @@ function ContactForm({ preview }: { preview: boolean }) {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <h2 className="sr-only">Contact form</h2>
+      <h2 className="sr-only">Contact Form</h2>
       <div className="contact-form__row">
         <Field label="Name" autoComplete="name" registration={register("name")} error={errors.name} />
         <Field label="Organization" autoComplete="organization" registration={register("organization")} error={errors.organization} />

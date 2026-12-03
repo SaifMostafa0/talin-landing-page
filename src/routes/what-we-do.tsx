@@ -26,13 +26,13 @@ const foundations = ["Culture", "Talent", "Technology", "Governance"];
 function WhatWeDo() {
   return (
     <>
-      <PageHero headline="What we do" subheading={serviceOfferingIntro} />
+      <PageHero headline="What We Do" subheading={serviceOfferingIntro} />
 
       <Section tone="pastel" labelledBy="modes-title">
         <div className="split">
           <SectionHeading
             id="modes-title"
-            title="Two connected modes"
+            title="Two Connected Modes"
             intro="Across every service area, we work in two connected modes. Most engagements combine both, moving from strategy and assessment through roadmap design, solution enablement, people enablement, governance, adoption, and value realization."
           />
           <div className="split__body">
@@ -76,7 +76,7 @@ function WhatWeDo() {
       </Section>
 
       <Section tone="mist" labelledBy="offering-title">
-        <SectionHeading id="offering-title" title="Our service offering" intro="Select a service to see what it includes." />
+        <SectionHeading id="offering-title" title="Our Service Offering" intro="Select a service to see what it includes." />
         <div className="flip-grid" data-reveal>
           {services.map((service) => (
             <FlipCard key={service.id} service={service} />
@@ -93,7 +93,7 @@ function WhatWeDo() {
       </Section>
 
       <Section tone="pastel" labelledBy="gain-title">
-        <SectionHeading id="gain-title" title="What our clients gain" />
+        <SectionHeading id="gain-title" title="What Our Clients Gain" />
         <GainsList />
       </Section>
 
@@ -122,7 +122,7 @@ function FlipCard({ service }: { service: Service }) {
           </div>
         </div>
         <div id={backId} className="flip__face flip__face--back" aria-hidden={!flipped}>
-          <h4 className="flip__label">What this includes</h4>
+          <h4 className="flip__label">What This Includes</h4>
           <ul className="flip__list">
             {service.includes.map((item) => (
               <li key={item}>{item}</li>
