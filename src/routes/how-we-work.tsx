@@ -268,7 +268,7 @@ function ValueSlides() {
               <p className="value-slide__ask">{phase.question}</p>
             </div>
             <div className="value-slide__offerings">
-              <h4 className="value-slide__label">Offerings In This Phase</h4>
+              <h4 className="value-slide__label">Offerings in This Phase</h4>
               <ul>
                 {phase.offerings.map(([name, copy]) => (
                   <li key={name}>

@@ -52,7 +52,7 @@ export const clientsReceive = [
 ] as const;
 
 export const valueMethod = {
-  headline: "VALUE: Five Phases, Each Closed By a Decision Gate",
+  headline: "VALUE: Five Phases, Each Closed by a Decision Gate",
   introduction:
     "VALUE is the methodology Talin uses to deliver specific projects. It works within the engagement flow, which is Talin's higher-level approach.",
   principle: "Value sets the baseline. Evidence measures against it. Every phase ends in a decision, not a report.",

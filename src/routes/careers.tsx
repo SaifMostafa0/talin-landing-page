@@ -27,7 +27,7 @@ function Careers() {
 
   return (
     <>
-      <PageHero headline="Careers At Talin" />
+      <PageHero headline="Careers at Talin" />
 
       <Section tone="pastel" labelledBy="careers-intro" className="section--flush-bottom">
         <h2 id="careers-intro" className="sr-only">
