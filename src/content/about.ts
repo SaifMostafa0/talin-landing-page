@@ -31,7 +31,7 @@ export const byCid = {
   ],
   columns: [
     {
-      title: "CID brings",
+      title: "CID Brings",
       items: [
         "30+ years, 500+ projects and 300+ clients",
         "Strategic advisory, public-private partnerships and transformation",
@@ -39,7 +39,7 @@ export const byCid = {
       ],
     },
     {
-      title: "Talin brings",
+      title: "Talin Brings",
       items: ["Data, AI and agentic AI capability", "Egypt delivery center serving Egypt and the GCC"],
     },
     {

@@ -40,7 +40,7 @@ const organizationJsonLd = {
 
 function NotFound() {
   return (
-    <PageHero headline="Page not found" subheading="The page you're looking for doesn't exist or has been moved.">
+    <PageHero headline="Page Not Found" subheading="The page you're looking for doesn't exist or has been moved.">
       <div className="hero__actions">
         <ButtonLink to="/">Go to the home page</ButtonLink>
       </div>

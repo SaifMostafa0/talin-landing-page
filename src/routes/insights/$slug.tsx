@@ -87,7 +87,7 @@ function ArticlePage() {
       {related.length > 0 && (
         <Section tone="pastel" labelledBy="more-title">
           <h2 id="more-title" className="section-title">
-            More insights
+            More Insights
           </h2>
           <div className="article-grid article-grid--two">
             {related.map((item) => (

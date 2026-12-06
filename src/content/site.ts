@@ -31,7 +31,7 @@ export const contactDetails = {
 } as const;
 
 export const contactCta = {
-  headline: "Where Could This Create The Most Value for Your Business?",
+  headline: "Where Could This Create the Most Value for Your Business?",
   copy: "We'd love to explore what this could look like for your organization.",
   button: "Get in touch",
 } as const;

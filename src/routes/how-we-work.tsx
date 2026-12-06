@@ -279,7 +279,7 @@ function ValueSlides() {
               </ul>
             </div>
             <p className="value-slide__gate">
-              <span className="value-slide__label">Decision gate.</span>
+              <span className="value-slide__label">Decision Gate.</span>
               <span className="value-slide__gate-text">{phase.gate}</span>
             </p>
           </div>

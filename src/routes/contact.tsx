@@ -37,7 +37,7 @@ function Contact() {
               <ContactForm preview={formMode === "preview"} />
             ) : (
               <div className="contact-fallback">
-                <h2 className="card-title">Get in touch</h2>
+                <h2 className="card-title">Get in Touch</h2>
                 <a className="button button--primary focus-ring" href={`mailto:${contactDetails.email}`}>
                   {contactDetails.email} <ArrowUpRight aria-hidden="true" size={17} />
                 </a>
