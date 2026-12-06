@@ -128,7 +128,7 @@ export const services: Service[] = [
 ];
 
 export const acrossAllPhases = {
-  label: "Across all phases",
+  label: "Across All Phases",
   title: "Chief AI Officer (CAIO) as a Service",
   copy: "Senior AI leadership without a full-time hire.",
 } as const;

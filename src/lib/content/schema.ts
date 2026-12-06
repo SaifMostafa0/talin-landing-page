@@ -3,10 +3,10 @@ import { z } from "zod";
 // Topics come from the content document (Insights §2). Keep in sync with
 // studio/schemaTypes/article.ts.
 export const topics = [
-  { value: "technology-strategy", label: "Technology strategy and prioritization" },
-  { value: "data-strategy", label: "Data strategy and architecture" },
+  { value: "technology-strategy", label: "Technology Strategy and Prioritization" },
+  { value: "data-strategy", label: "Data Strategy and Architecture" },
   { value: "applied-ai", label: "Applied AI" },
-  { value: "change-enablement", label: "Change enablement and capabilities" },
+  { value: "change-enablement", label: "Change Enablement and Capabilities" },
 ] as const;
 
 export type TopicValue = (typeof topics)[number]["value"];

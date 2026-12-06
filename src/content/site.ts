@@ -6,14 +6,14 @@ export const SITE_NAME = "Talin";
 
 export const navigation = [
   { label: "About", to: "/about" },
-  { label: "What we do", to: "/what-we-do" },
-  { label: "How we work", to: "/how-we-work" },
+  { label: "What We Do", to: "/what-we-do" },
+  { label: "How We Work", to: "/how-we-work" },
   { label: "Insights", to: "/insights" },
   { label: "Careers", to: "/careers" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
-export const primaryCta = { label: "Get in touch", to: "/contact" } as const;
+export const primaryCta = { label: "Get in Touch", to: "/contact" } as const;
 
 export const contactDetails = {
   email: "info@talindata.com",
@@ -33,7 +33,7 @@ export const contactDetails = {
 export const contactCta = {
   headline: "Where Could This Create the Most Value for Your Business?",
   copy: "We'd love to explore what this could look like for your organization.",
-  button: "Get in touch",
+  button: "Get in Touch",
 } as const;
 
 export const copyright = "© 2026 Talin. All rights reserved.";

@@ -179,7 +179,7 @@ function ContactForm({ preview }: { preview: boolean }) {
         </div>
       )}
       <button type="submit" className="button button--primary focus-ring contact-form__submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send message"}
+        {status === "sending" ? "Sending…" : "Send Message"}
         <ArrowUpRight aria-hidden="true" size={17} />
       </button>
     </form>

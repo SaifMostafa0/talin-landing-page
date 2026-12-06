@@ -3,10 +3,10 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 // Keep topics in sync with src/lib/content/schema.ts in the website.
 export const TOPICS = [
-  { title: "Technology strategy and prioritization", value: "technology-strategy" },
-  { title: "Data strategy and architecture", value: "data-strategy" },
+  { title: "Technology Strategy and Prioritization", value: "technology-strategy" },
+  { title: "Data Strategy and Architecture", value: "data-strategy" },
   { title: "Applied AI", value: "applied-ai" },
-  { title: "Change enablement and capabilities", value: "change-enablement" },
+  { title: "Change Enablement and Capabilities", value: "change-enablement" },
 ];
 
 export const article = defineType({
