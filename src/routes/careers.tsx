@@ -1,13 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { RevealText } from "../components/site/Motion";
 import { PageHero } from "../components/site/PageHero";
 import { Section, SectionHeading } from "../components/site/Section";
+import { isHiddenPage } from "../content/site";
 import { fetchRoles } from "../lib/content/functions";
 import { seo } from "../lib/seo";
 
 export const Route = createFileRoute("/careers")({
+  beforeLoad: () => {
+    if (isHiddenPage("/careers")) throw redirect({ to: "/" });
+  },
   loader: async () => ({ roles: await fetchRoles() }),
   head: () =>
     seo({

@@ -70,10 +70,10 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link to={primaryCta.to} className="button button--header focus-ring site-header__cta">
+        <a href={primaryCta.href} className="button button--header focus-ring site-header__cta">
           {primaryCta.label}
           <ArrowUpRight aria-hidden="true" size={16} />
-        </Link>
+        </a>
         <button
           ref={toggleRef}
           type="button"
@@ -95,10 +95,10 @@ export function SiteHeader() {
               </Link>
             ))}
           </div>
-          <Link to={primaryCta.to} className="button button--primary focus-ring mobile-menu__cta">
+          <a href={primaryCta.href} onClick={() => setMenuOpen(false)} className="button button--primary focus-ring mobile-menu__cta">
             {primaryCta.label}
             <ArrowUpRight aria-hidden="true" size={18} />
-          </Link>
+          </a>
         </nav>
       </div>
     </header>

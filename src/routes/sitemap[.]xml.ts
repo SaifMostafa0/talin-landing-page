@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SITE_URL } from "../content/site";
+import { SITE_URL, isHiddenPage } from "../content/site";
 import { listArticles } from "../lib/content/repository.server";
 
-const pages = ["/", "/about", "/what-we-do", "/how-we-work", "/insights", "/careers", "/contact"];
+const pages = ["/", "/about", "/what-we-do", "/how-we-work", "/insights", "/careers", "/contact"].filter((path) => !isHiddenPage(path));
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

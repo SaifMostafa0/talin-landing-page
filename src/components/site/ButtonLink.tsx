@@ -6,21 +6,37 @@ type Variant = "primary" | "ghost-light" | "ghost-dark";
 
 export function ButtonLink({
   to,
+  href,
   hash,
   children,
   variant = "primary",
   className = "",
 }: {
-  to: NonNullable<LinkProps["to"]>;
-  hash?: string;
   children: ReactNode;
   variant?: Variant;
   className?: string;
-}) {
-  return (
-    <Link to={to} {...(hash ? { hash } : {})} className={`button button--${variant} focus-ring ${className}`}>
+} & (
+  | { to: NonNullable<LinkProps["to"]>; hash?: string; href?: never }
+  // Plain links the router does not handle, such as mailto:.
+  | { href: string; to?: never; hash?: never }
+)) {
+  const classes = `button button--${variant} focus-ring ${className}`;
+  const content = (
+    <>
       {children}
       <ArrowUpRight aria-hidden="true" size={17} />
+    </>
+  );
+  if (href !== undefined) {
+    return (
+      <a href={href} className={classes}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <Link to={to} {...(hash ? { hash } : {})} className={classes}>
+      {content}
     </Link>
   );
 }

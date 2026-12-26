@@ -56,6 +56,13 @@ From the designer's messages in the internal WhatsApp group.
 - **Gap.** The About figures hug their numbers instead of spreading across the row, and the gap between the logo and the story is smaller. The screenshot was not in the chat export, so this is a best reading of which gap was meant; confirm with the designer.
 - Not reproduced in Windows Chrome, where the flip glitch was seen; check there.
 
+## Pages hidden (2026-12-27)
+
+- **Careers** is hidden until Talin decides how it will hire and take applications. **Contact** is hidden because no email service is set up for the form.
+- Both are out of the header, mobile menu, footer and sitemap, and `/careers` and `/contact` redirect to the home page.
+- Every "Get in Touch" button opens an email to info@talindata.com, as on the old talindata.com page. The footer still shows the email, phone, address and LinkedIn.
+- To bring a page back, remove its path from `hiddenPages` in `src/content/site.ts`. For Contact, also point `primaryCta` and the buttons that use it back to `/contact`.
+
 ## Waiting on Talin or the owner
 
 | # | Item | Effect until then |

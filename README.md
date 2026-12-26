@@ -29,10 +29,12 @@ npm run build          # runs the content check first
 | `/what-we-do` | `src/routes/what-we-do.tsx` |
 | `/how-we-work` | `src/routes/how-we-work.tsx` |
 | `/insights`, `/insights/<slug>` | `src/routes/insights/` |
-| `/careers` | `src/routes/careers.tsx` |
-| `/contact` | `src/routes/contact.tsx` |
+| `/careers` (hidden) | `src/routes/careers.tsx` |
+| `/contact` (hidden) | `src/routes/contact.tsx` |
 | `/api/contact` | `src/routes/api.contact.ts` (form endpoint) |
 | `/sitemap.xml` | `src/routes/sitemap[.]xml.ts` |
+
+Hidden pages are listed in `hiddenPages` in `src/content/site.ts`: they are left out of the menus and sitemap, and their addresses redirect to the home page. Remove a path from that list to bring its page back.
 
 The header, footer, 404 page and organization data for search engines live in `src/routes/__root.tsx`. Shared building blocks are in `src/components/site/`, and all styles are in `src/styles.css`.
 
@@ -84,6 +86,8 @@ Then:
 Editor instructions are in `docs/studio-guide.md`.
 
 ## Contact form
+
+The Contact page is hidden for now, and every "Get in Touch" button opens an email to info@talindata.com (`primaryCta` in `src/content/site.ts`). The rest of this section applies once the page is back.
 
 The form posts to `/api/contact`, which validates the input and sends it through Resend. It has a hidden honeypot field, a submit-timing check, a per-instance rate limit, and a same-origin check. Until `RESEND_API_KEY` and `CONTACT_FROM` are set, the Contact page shows an email button instead of the form. See `.env.example`.
 

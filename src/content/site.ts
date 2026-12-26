@@ -4,7 +4,13 @@
 export const SITE_URL = "https://talindata.com";
 export const SITE_NAME = "Talin";
 
-export const navigation = [
+// Pages switched off for now: left out of the menus and sitemap, and their addresses redirect to the
+// home page. Remove a path here to bring the page back. Contact is off until the form has an email service.
+const hiddenPages: readonly string[] = ["/careers", "/contact"];
+
+export const isHiddenPage = (path: string) => hiddenPages.includes(path);
+
+const allPages = [
   { label: "About", to: "/about" },
   { label: "What We Do", to: "/what-we-do" },
   { label: "How We Work", to: "/how-we-work" },
@@ -13,7 +19,7 @@ export const navigation = [
   { label: "Contact", to: "/contact" },
 ] as const;
 
-export const primaryCta = { label: "Get in Touch", to: "/contact" } as const;
+export const navigation = allPages.filter((page) => !isHiddenPage(page.to));
 
 export const contactDetails = {
   email: "info@talindata.com",
@@ -29,6 +35,9 @@ export const contactDetails = {
     dalia: { label: "Dalia Wahba", url: "https://www.linkedin.com/in/dalia-wahba-1102bb" },
   },
 } as const;
+
+// Opens the visitor's email app, as on the previous talindata.com page.
+export const primaryCta = { label: "Get in Touch", href: `mailto:${contactDetails.email}` } as const;
 
 export const contactCta = {
   headline: "Where Could This Create the Most Value for Your Business?",

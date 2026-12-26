@@ -16,7 +16,7 @@ import { ServiceTiles } from "../components/site/ServiceTiles";
 import { people, whyTalin } from "../content/about";
 import { plannedArticles } from "../content/planned-articles";
 import { serviceOfferingIntro } from "../content/services";
-import { capabilities, connectedModes, primaryCta, whoWeAre } from "../content/site";
+import { capabilities, connectedModes, isHiddenPage, primaryCta, whoWeAre } from "../content/site";
 import { fetchArticles } from "../lib/content/functions";
 import { seo } from "../lib/seo";
 
@@ -55,7 +55,7 @@ function Home() {
 
   useEffect(() => {
     const target = legacyAnchors[window.location.hash];
-    if (target) void navigate({ ...target, replace: true });
+    if (target && !isHiddenPage(target.to)) void navigate({ ...target, replace: true });
   }, [navigate]);
 
   return (
@@ -75,7 +75,7 @@ function Home() {
           ))}
         </ul>
         <div className="hero__actions">
-          <ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink>
+          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
         </div>
       </PageHero>
 

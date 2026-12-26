@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useForm, type FieldError, type UseFormRegisterReturn } from "react-hook-form";
@@ -7,12 +7,15 @@ import { z } from "zod";
 
 import { PageHero } from "../components/site/PageHero";
 import { Section } from "../components/site/Section";
-import { contactDetails } from "../content/site";
+import { contactDetails, isHiddenPage } from "../content/site";
 import { fetchContactFormMode } from "../lib/contact/functions";
 import { contactConfirmation, contactSchema } from "../lib/contact/schema";
 import { seo } from "../lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  beforeLoad: () => {
+    if (isHiddenPage("/contact")) throw redirect({ to: "/" });
+  },
   loader: async () => ({ formMode: await fetchContactFormMode() }),
   head: () =>
     seo({

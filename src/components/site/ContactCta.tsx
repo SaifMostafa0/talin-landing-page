@@ -11,7 +11,7 @@ export function ContactCta() {
           {contactCta.headline}
         </h2>
         <p className="contact-cta__copy">{contactCta.copy}</p>
-        <ButtonLink to={primaryCta.to}>{contactCta.button}</ButtonLink>
+        <ButtonLink href={primaryCta.href}>{contactCta.button}</ButtonLink>
       </div>
     </section>
   );

@@ -75,7 +75,7 @@ function ArticlePage() {
               <a className="button button--ghost-dark focus-ring" href={shareUrl} target="_blank" rel="noreferrer">
                 <Linkedin aria-hidden="true" size={17} /> Share on LinkedIn
               </a>
-              <ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink>
+              <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
             </div>
             <Link to="/insights" className="back-link back-link--dark focus-ring">
               <ArrowLeft aria-hidden="true" size={16} /> Back to insights
